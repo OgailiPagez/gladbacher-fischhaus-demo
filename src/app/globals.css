@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Gladbacher Fischhaus – Design System
+   Modern Coastal Luxury · ruhig, hochwertig, zeitlos
+   ============================================================ */
+
+@theme {
+  /* Markenfarben */
+  --color-navy: #0a1f2f; /* Deep Ocean Navy – Primary */
+  --color-navy-700: #112c40;
+  --color-teal: #0f4c5c; /* Ocean Teal – Secondary */
+  --color-teal-600: #146174;
+  --color-gold: #c8a96b; /* Champagne Gold – Accent */
+  --color-gold-soft: #d8c096;
+  --color-pearl: #f8f7f4; /* Pearl White – Background */
+  --color-pearl-200: #efece4;
+  --color-slate: #2d3748; /* Slate – Text */
+  --color-slate-soft: #4a5568;
+
+  /* Schriftfamilien (über next/font gesetzt) */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Eigene Animationen */
+  --animate-fade-in: fade-in 0.7s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --background: var(--color-pearl);
+  --foreground: var(--color-slate);
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in srgb, var(--color-navy) 12%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 35%, transparent);
+    color: var(--color-navy);
+  }
+
+  /* Sichtbare, markenkonforme Fokus-Ringe */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Feine, durchgängige Akzent-Eyebrow */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-teal);
+  }
+
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 80rem; /* 1280px */
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/* Bewegungsreduktion respektieren */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
